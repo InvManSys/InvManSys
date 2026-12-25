@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="logo.css">
+    <script src="logo.js"></script>
+</head>
+
+<body>
+
+    <div id="splash">
+        <img src="images/logo.png" alt="Logo">
+        <p>&copy <b>Byte Binders</b></p>
+    </div>
+    <div class="hero">
+
+
+     <main class="box">
+    <form class="login">
+      <div class="logo">🛒</div>
+      <h1>Welcome Back!</h1>
+      <p class="sub">Sign in to continue your shopping.</p>
+
+      <button type="button" class="social" id="google">Continue with Google</button>
+      <button type="button" class="social" id="apple">Continue with Apple</button>
+      <div class="or">OR</div>
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="example@gmail.com" required>
+
+      <div class="row">
+        <label for="password">Password</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+      <div class="pass">
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <button type="button" id="toggle">Show</button>
+      </div>
+
+      <button type="submit" class="main-btn">Log in</button>
+      <p class="small">Don't have an account? <a href="#">Sign up</a></p>
+    </form>
+
+    <section class="picture">
+  <div class="slide active" style="background-image:url('images/shop1.jpg')">
+    <h2>Fresh food, delivered to you</h2>
+    <p>Shop fruits, vegetables and essentials from home.</p>
+  </div>
+  <div class="slide" style="background-image:url('images/shop2.png')">
+    <h2>Great deals every week</h2>
+    <p>Save more on the things you buy most.</p>
+  </div>
+  <div class="slide" style="background-image:url('images/shop3.jpg')">
+    <h2>Fast and easy delivery</h2>
+    <p>Order today and relax while we bring it over.</p>
+  </div>
+  <div class="dots">
+    <span class="active"></span><span></span><span></span>
+  </div>
+</section>
+  </main>
+    </div>
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup }
+    from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  // Replace with your own config from Firebase
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const auth = getAuth(initializeApp(firebaseConfig));
+
+  document.getElementById('google').onclick = async () => {
+    try {
+      const result = await signInWithPopup(auth, new GoogleAuthProvider());
+      alert("Welcome, " + result.user.displayName);
+      // location.href = "shop.html";
+    } catch (error) {
+      alert("Sign-in failed: " + error.code);
+    }
+  };
+
+</script>
+
+
+<script>
+       import { getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup }
+  from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+  document.getElementById('apple').onclick = async () => {
+  try {
+    await signInWithPopup(auth, new OAuthProvider('apple.com'));
+    alert("Signed in with Apple");
+  } catch (error) {
+    alert("Sign-in failed: " + error.code);
+  }
+};
+</script>

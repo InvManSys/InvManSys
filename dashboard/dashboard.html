@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvManSys | Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <!-- Left menu: user role, page links and log out (top bar on phones) -->
+  <aside>
+    <span id="who"></span>
+    <nav id="nav"></nav>
+    <a href="../logo.html">Log out</a>
+  </aside>
+  <!-- Page content: dashboard.js fills the empty elements below -->
+  <main>
+    <h1 id="title"></h1>
+    <!-- Success and error messages -->
+    <p id="msg" role="status"></p>
+    <!-- Summary cards, then the tables and forms for the selected page -->
+    <section id="stats" class="stats"></section>
+    <section id="panels" class="panels"></section>
+  </main>
+</body>
+</html>

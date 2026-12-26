@@ -1,0 +1,50 @@
+/* Team colours */
+:root { --primary:#164A41; --secondary:#4D774E; --third:#9DC88D; --accent:#F1B224; }
+* { box-sizing:border-box; }
+/* Page layout: menu on the left, content on the right */
+body { margin:0; font-family:sans-serif; background:#f3f6f4; color:#1d2b28;
+  display:grid; grid-template-columns:200px minmax(0, 1fr); min-height:100vh; }
+/* Left menu */
+aside { display:flex; flex-direction:column; gap:12px; padding:12px; background:var(--primary); color:#fff;
+  position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto; }
+#who { padding:8px 12px; font-size:18px; font-weight:bold; }
+nav { display:flex; flex-direction:column; gap:4px; }
+aside a { margin-top:auto; padding:12px; border-top:1px solid rgba(255,255,255,.3); color:#fff; text-decoration:none; }
+nav button { min-height:44px; padding:8px 12px; border:0; border-radius:8px; background:none; color:#fff; font-size:15px; text-align:left; white-space:nowrap; }
+nav button.on { background:var(--accent); color:#1d2b28; font-weight:bold; }
+nav button:disabled { opacity:.6; }
+main { padding:20px; min-width:0; }
+h1 { margin:0; font-size:24px; }
+h2 { margin:0 0 8px; font-size:17px; }
+.note { color:#5d6b67; font-size:13px; }
+/* Summary cards: they wrap to fit the screen width */
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-bottom:16px; }
+.stats div, article { background:#fff; border-radius:12px; padding:14px; min-width:0; }
+.stats div { border-left:5px solid var(--secondary); }
+.stats p { margin:0 0 6px; font-size:13px; }
+.stats strong { font-size:22px; }
+.panels { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:12px; }
+/* Wide tables scroll sideways instead of stretching the page */
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:9px 6px; border-bottom:1px solid #e3e9e6; }
+/* Phones: the left menu becomes a top bar */
+@media (max-width:700px) {
+  body { grid-template-columns:minmax(0, 1fr); grid-template-rows:auto 1fr; }
+  aside { position:static; height:auto; flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+  nav { order:1; width:100%; flex-direction:row; overflow-x:auto; }
+  aside a { margin:0; border:0; }
+  main { padding:14px; }
+}
+/* Messages, forms and buttons */
+#msg { font-weight:bold; color:var(--primary); }
+#msg:empty { display:none; }
+article { margin-bottom:12px; }
+.panels article { margin:0; }
+form { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:10px; align-items:end; }
+label { display:grid; gap:4px; font-size:13px; min-width:0; }
+input, select, .btn { width:100%; min-height:44px; padding:8px 10px; font-size:16px; border:1px solid #cbd6d1; border-radius:8px; background:#fff; color:#1d2b28; }
+.btn { width:auto; cursor:pointer; background:var(--primary); color:#fff; border:0; }
+.btn.alt { background:#e3e9e6; color:#1d2b28; }
+/* Highlights items that are low in stock */
+tr.low td { background:#fdf0d0; }

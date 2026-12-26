@@ -1,16 +1,42 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-     setTimeout(() => document.getElementById('splash').classList.add('hide'), 1500);
+    // Create the eye-off image
+let img = document.createElement("img");
 
-     const password = document.getElementById('password');
-    const toggle = document.getElementById('toggle');
-    toggle.onclick = () => {
-      const hidden = password.type === 'password';
-      password.type = hidden ? 'text' : 'password';
-      toggle.textContent = hidden ? 'Hide' : 'Show';
+img.src = "images/eye-off.svg";
+img.style.width = "20px";
+img.style.height = "20px";
 
-    };
 
+// Create the eye image
+let hide = document.createElement("img");
+
+hide.src = "images/eye.svg";
+hide.style.width = "20px";
+hide.style.height = "20px";
+
+
+// Splash screen
+setTimeout(() => {
+    document.getElementById("splash").classList.add("hide");
+}, 1500);
+
+
+// Password toggle
+const password = document.getElementById("password");
+const toggle = document.getElementById("toggle");
+
+toggle.onclick = () => {
+
+    const hidden = password.type === "password";
+
+    password.type = hidden ? "text" : "password";
+
+    toggle.innerHTML = "";
+
+    toggle.appendChild(hidden ? hide : img);
+
+};
 
           const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.dots span');

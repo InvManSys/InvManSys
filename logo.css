@@ -106,3 +106,22 @@ input:focus { outline: 2px solid var(--secondary-color); }
   .box { grid-template-columns: 1fr; }
   .picture { display: none; }
   }
+
+  .form-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+}
+
+.form-message.success {
+  color: #164A41;
+  background: #eef7ec;
+  border-color: #9DC88D;
+}
+
+.form-message[hidden] { display: none; }

@@ -47,7 +47,7 @@ input, .social, .main-btn {
 }
 input, .social { border: 1px solid #ddd; background: #fff; }
 input:focus { outline: 2px solid var(--secondary-color); }
-.social { cursor: pointer;margin-left: 13px; }
+.social { cursor: pointer;margin-left: 14px; }
 .or { text-align: center; font-size: 12px; color: #888; }
 .row { display: flex; justify-content: space-between; }
 

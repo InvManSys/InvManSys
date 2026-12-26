@@ -52,8 +52,10 @@ input:focus { outline: 2px solid var(--secondary-color); }
 .row { display: flex; justify-content: space-between; }
 
 .pass { position: relative; }
-.pass input { padding-right: 60px; }
+.pass input { padding-right: 10px; }
 .pass button {
+   width: 0px;
+  height: 0px;
   position: absolute; right: 8px; top: 10px;
   border: 0; background: none; cursor: pointer;
   color: var(--secondary-color);

@@ -42,18 +42,22 @@ h1 { margin: 0; font-size: 24px; text-align: center; }
 label { font-size: 13px; font-weight: 600; }
 a { color: var(--primary-color); font-size: 13px; }
 
+
+
 input, .social, .main-btn {
-  width: 100%; padding: 11px; border-radius: 8px; font-size: 14px;
+  width: 100%; padding: 12px; border-radius: 8px; font-size: 14px;
 }
 input, .social { border: 1px solid #ddd; background: #fff; }
 input:focus { outline: 2px solid var(--secondary-color); }
-.social { cursor: pointer; }
+.social { cursor: pointer; margin-left: 14px;}
 .or { text-align: center; font-size: 12px; color: #888; }
 .row { display: flex; justify-content: space-between; }
 
 .pass { position: relative; }
-.pass input { padding-right: 60px; }
+.pass input { padding-right: 10px; }
 .pass button {
+  width: 0px;
+  height: 0px;
   position: absolute; right: 8px; top: 10px;
   border: 0; background: none; cursor: pointer;
   color: var(--secondary-color);
@@ -62,7 +66,9 @@ input:focus { outline: 2px solid var(--secondary-color); }
 .main-btn {
   border: 0; cursor: pointer; font-weight: bold;
   background: var(--primary-color); color: #fff;
+  margin-left: 13px;
 }
+
 .main-btn:hover { background: var(--secondary-color); }
 
 
@@ -125,3 +131,40 @@ input:focus { outline: 2px solid var(--secondary-color); }
 }
 
 .form-message[hidden] { display: none; }
+.mobile-logo { display: none; }
+.mobile-logo1 { display: none; }
+
+
+@media (max-width: 700px) {
+  .mobile-logo {
+    display: block;
+    width: 90px;
+    margin: 0 auto;
+  }
+  .mobile-logo1 {
+    display: block;
+    width: 70px;
+    margin: 20px auto 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+ @view-transition { navigation: auto; }
+
+.picture { view-transition-name: picture; }
+.login { view-transition-name: form; }
+::view-transition-group(*) { animation-duration: .8s; }
+
+.signup .picture { order: -1; margin-bottom: 20px;}   /* picture goes left */
+
+.welcome { animation: rise .8s ease .5s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(25px); } }
+

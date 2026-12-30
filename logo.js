@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Create the eye-off image
+
+// Create the eye-off image
 let img = document.createElement("img");
 
 img.src = "images/eye-off.svg";

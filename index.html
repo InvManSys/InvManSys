@@ -16,6 +16,7 @@
         <p>&copy <b>Byte Binders</b></p>
     </div>
     <div class="hero">
+<img src="images/logo.png" alt="Logo" class="mobile-logo">
 
 
      <main class="box">
@@ -33,15 +34,16 @@
 
       <div class="row">
         <label for="password">Password</label>
-        <a href="#">Forgot Password?</a>
+        <a href="forgot.html">Forgot Password?</a>
       </div>
       <div class="pass">
         <input type="password" id="password" placeholder="Enter your password" required>
-        <button type="button" id="toggle">Show</button>
+        <button type="button" id="toggle"><img src="images/eye-off.svg" alt=""></button>
       </div>
 
       <button type="submit" class="main-btn">Log in</button>
-      <p class="small">Don't have an account? <a href="#">Sign up</a></p>
+      <p class="small">Don't have an account? <a href="sign-up.html">Sign up</a></p>
+      <img src="images/logo.png" alt="Logo" class="mobile-logo1">
     </form>
 
     <section class="picture">
@@ -115,4 +117,12 @@
     alert("Sign-in failed: " + error.code);
   }
 };
+</script>
+
+
+
+
+<script>
+  if (sessionStorage.getItem('seen')) document.getElementById('splash').style.display = 'none';
+  sessionStorage.setItem('seen', 'yes');
 </script>
